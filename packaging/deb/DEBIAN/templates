@@ -1,0 +1,52 @@
+Template: testcase-manager/db_mode
+Type: select
+Choices: sqlite, mysql
+Default: sqlite
+Description: Database backend for Testcase Manager:
+ Choose "sqlite" for a standalone local database file
+ (/var/lib/testcase-manager/testcases.db) without a separate database
+ server. This is also the default for non-interactive installations.
+ .
+ Choose "mysql" if a local MySQL or MariaDB server is already installed,
+ running, and reachable via unix_socket root login. If setup fails, the
+ installer falls back to SQLite.
+Description-de.UTF-8: Datenbank-Backend für den Testcase Manager:
+ Wähle "sqlite" für eine eigenständige lokale Datenbankdatei
+ (/var/lib/testcase-manager/testcases.db) ohne separaten Datenbankserver.
+ Dies ist auch der Standard für stille (nicht-interaktive) Installationen.
+ .
+ Wähle "mysql", falls ein lokaler MySQL- oder MariaDB-Server bereits
+ installiert ist, läuft und per unix_socket-Root-Login erreichbar ist.
+ Schlägt die Einrichtung fehl, fällt die Installation auf SQLite zurück.
+Description-es.UTF-8: Motor de base de datos para Testcase Manager:
+ Elige "sqlite" para un archivo local independiente
+ (/var/lib/testcase-manager/testcases.db) sin servidor de BD adicional.
+ Este es también el valor predeterminado para instalaciones silenciosas.
+ .
+ Elige "mysql" si ya tienes un servidor local MySQL o MariaDB instalado,
+ en ejecución y accesible mediante root con unix_socket. Si falla la
+ configuración, la instalación vuelve a SQLite.
+Description-fr.UTF-8: Moteur de base de données pour Testcase Manager :
+ Choisissez « sqlite » pour un fichier de base local autonome
+ (/var/lib/testcase-manager/testcases.db) sans serveur dédié.
+ C'est également la valeur par défaut pour les installations silencieuses.
+ .
+ Choisissez « mysql » si un serveur local MySQL ou MariaDB est déjà
+ installé, actif et accessible en root via unix_socket. En cas d'échec,
+ l'installation revient à SQLite.
+Description-it.UTF-8: Backend database per Testcase Manager:
+ Scegli "sqlite" per un file di database locale autonomo
+ (/var/lib/testcase-manager/testcases.db) senza server separato.
+ Questo è anche il valore predefinito per le installazioni silenziose.
+ .
+ Scegli "mysql" se un server locale MySQL o MariaDB è già installato,
+ attivo e accessibile come root via unix_socket. Se la configurazione
+ fallisce, l'installazione torna a SQLite.
+Description-pl.UTF-8: Silnik bazy danych dla Testcase Manager:
+ Wybierz „sqlite”, aby użyć samodzielnego lokalnego pliku bazy danych
+ (/var/lib/testcase-manager/testcases.db) bez osobnego serwera BD.
+ Jest to również wartość domyślna dla instalacji nieinteraktywnych.
+ .
+ Wybierz „mysql”, jeśli lokalny serwer MySQL lub MariaDB jest już
+ zainstalowany, uruchomiony i dostępny dla konta root przez unix_socket.
+ W razie błędu instalator powróci do SQLite.

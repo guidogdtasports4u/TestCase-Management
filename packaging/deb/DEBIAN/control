@@ -1,0 +1,13 @@
+Package: testcase-manager
+Version: __VERSION__
+Section: web
+Priority: optional
+Architecture: all
+Maintainer: Testcase Manager Maintainer <noreply@localhost>
+Depends: python3 (>= 3.10), python3-venv | python3-virtualenv, debconf (>= 0.5) | debconf-2.0, openssl, ca-certificates
+Recommends: python3-fastapi, python3-uvicorn, python3-sqlalchemy, python3-pydantic, python3-pymysql, python3-pip, sqlite3
+Suggests: default-mysql-server | mariadb-server, nginx
+Description: Lightweight Testcase Manager (FastAPI + Web UI)
+ Standalone web-based UAT testcase management tool supporting SQLite and
+ MySQL/MariaDB, multi-tester four-eyes workflows, test round archiving,
+ CSV export, and 6-language UI (de, en, es, fr, it, pl).

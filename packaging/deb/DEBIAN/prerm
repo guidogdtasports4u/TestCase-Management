@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -e
+if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    if [ "$1" = "remove" ] || [ "$1" = "upgrade" ] || [ "$1" = "deconfigure" ]; then
+        systemctl stop testcase-manager.service >/dev/null 2>&1 || true
+    fi
+    if [ "$1" = "remove" ]; then
+        systemctl disable testcase-manager.service >/dev/null 2>&1 || true
+    fi
+fi
+exit 0

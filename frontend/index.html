@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testcase Manager</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d6efd'/%3E%3Cpath d='M12.5 5.2 6.8 11 3.5 7.7' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f9; font-size: 0.92rem; }
+        .tc-code { font-family: monospace; font-weight: bold; white-space: nowrap; }
+        .pre-wrap { white-space: pre-wrap; }
+        .filter-pill.active { box-shadow: 0 0 0 2px rgba(13,110,253,.35); }
+        .btn-outline-retest { color: #6f42c1; border-color: #6f42c1; }
+        .btn-outline-retest:hover, .btn-outline-retest.active { background-color: #6f42c1; border-color: #6f42c1; color: #fff !important; }
+        .badge-retest { background-color: #6f42c1; color: #fff; }
+        .tester-chip { font-size: 0.72rem; font-weight: 600; border: 1px solid #dee2e6; padding: 0.15rem 0.4rem; border-radius: 0.35rem; white-space: nowrap; }
+        .tester-chip-OK { background-color: #d1e7dd; border-color: #a3cfbb; color: #0f5132; }
+        .tester-chip-NOK { background-color: #f8d7da; border-color: #f1aeb5; color: #842029; }
+        .tester-chip-CBT { background-color: #fff3cd; border-color: #ffe69c; color: #664d03; }
+        .tester-chip-FR { background-color: #cff4fc; border-color: #9eeaf9; color: #055160; }
+        .tester-chip-TBD { background-color: #cfe2ff; border-color: #9ec5fe; color: #084298; }
+        .tester-chip-FIX-RETEST { background-color: #e9d8fd; border-color: #c7a4f7; color: #432874; }
+        .tester-chip-OPEN { background-color: #e2e3e5; border-color: #c4c8cb; color: #41464b; }
+        .master-status-cell { cursor: pointer; }
+        .master-status-cell:hover .tester-chip { filter: brightness(0.95); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow-sm px-3 py-2">
+    <div class="container-fluid">
+        <span class="navbar-brand fw-bold mb-0">
+            <i class="bi bi-check2-square text-info me-2"></i><span data-i18n="tc_app_title">Testcase Manager</span>
+        </span>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <div class="input-group input-group-sm" style="width: 175px;">
+                <span class="input-group-text bg-secondary text-white border-0" data-i18n="tc_app_label">App</span>
+                <select id="sel-app" class="form-select fw-bold" onchange="TC.app.onAppChange()"></select>
+                <button type="button" class="btn btn-outline-info fw-bold" onclick="TC.modals.openNewAppModal()" data-i18n-title="tc_new_app_title" title="Neue App anlegen">+</button>
+            </div>
+            <div class="input-group input-group-sm" style="width: 240px;">
+                <span class="input-group-text bg-secondary text-white border-0" data-i18n="tc_cycle_label">Zyklus</span>
+                <select id="sel-cycle" class="form-select fw-bold" onchange="TC.app.onCycleChange()"></select>
+            </div>
+            <div class="input-group input-group-sm" style="width: 210px;">
+                <span class="input-group-text bg-secondary text-white border-0" data-i18n="tc_tester_label">Tester</span>
+                <select id="sel-header-tester" class="form-select fw-bold" onchange="TC.app.saveHeaderTester()"></select>
+                <button type="button" class="btn btn-outline-light" onclick="TC.modalsAdmin.openTestersModal()" data-i18n-title="tc_testers_manage" title="Tester verwalten">
+                    <i class="bi bi-people"></i>
+                </button>
+            </div>
+            <select id="sel-lang" class="form-select form-select-sm fw-bold" style="width: 72px;" onchange="TC.i18n.load(this.value)">
+                <option value="de">DE</option>
+                <option value="en">EN</option>
+                <option value="es">ES</option>
+                <option value="fr">FR</option>
+                <option value="it">IT</option>
+                <option value="pl">PL</option>
+            </select>
+            <button class="btn btn-sm btn-outline-warning fw-bold" onclick="TC.modalsAdmin.openCyclesModal()">
+                <i class="bi bi-layers me-1"></i><span data-i18n="tc_cycles_btn">Zyklen / Runden</span>
+            </button>
+            <button class="btn btn-sm btn-outline-info fw-bold" onclick="TC.modals.openNewCycleModal()">
+                <i class="bi bi-plus-circle me-1"></i><span data-i18n="tc_new_cycle">Neuer Zyklus</span>
+            </button>
+            <button class="btn btn-sm btn-outline-light fw-bold" onclick="TC.modals.openCaseModal()">
+                <i class="bi bi-file-earmark-plus me-1"></i><span data-i18n="tc_new_case">Testfall +</span>
+            </button>
+            <button class="btn btn-sm btn-outline-secondary text-white" onclick="TC.app.exportCycleCsv()" title="CSV Export">
+                <i class="bi bi-download"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-info text-white" onclick="TC.help.open()" data-i18n-title="tc_help_title" title="Hilfe / Handbuch">
+                <i class="bi bi-question-circle"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid py-3 px-4">
+    <div id="archived-cycle-banner" class="alert alert-warning border-warning d-none align-items-center justify-content-between py-2 px-3 mb-3 shadow-sm">
+        <div>
+            <i class="bi bi-archive-fill me-2"></i>
+            <strong data-i18n="tc_archived_banner">Archivierter Zyklus (schreibgeschützt)</strong>:
+            <span id="archived-cycle-banner-text" class="ms-1"></span>
+        </div>
+        <button type="button" class="btn btn-sm btn-dark fw-bold" onclick="TC.app.exitArchivedView()" data-i18n="tc_back_to_active_cycles">Zurück zu aktiven Zyklen</button>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="btn-group btn-group-sm" role="group" id="view-mode-switch">
+                    <button type="button" class="btn btn-primary active fw-bold" data-view="cycle" onclick="TC.app.setViewMode('cycle')">
+                        <i class="bi bi-play-circle me-1"></i><span data-i18n="tc_view_cycle">Zyklus-Ansicht</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-primary fw-bold" data-view="master" onclick="TC.app.setViewMode('master')">
+                        <i class="bi bi-database-gear me-1"></i><span data-i18n="tc_view_master">Master-Katalog (Basis)</span> (<span id="cnt-master-total">0</span>)
+                    </button>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2" id="status-filter-bar">
+                    <button class="btn btn-sm btn-dark filter-pill active" data-status="ALL" onclick="TC.app.setStatusFilter('ALL')">
+                        <span data-i18n="tc_filter_all">Alle</span> (<span id="cnt-all">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary filter-pill" data-status="OPEN" onclick="TC.app.setStatusFilter('OPEN')">
+                        <span data-i18n="tc_status_open">Offen</span> (<span id="cnt-open">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-success filter-pill" data-status="OK" onclick="TC.app.setStatusFilter('OK')">
+                        OK (<span id="cnt-ok">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger filter-pill" data-status="NOK" onclick="TC.app.setStatusFilter('NOK')">
+                        NOK (<span id="cnt-nok">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-warning text-dark filter-pill" data-status="CBT" onclick="TC.app.setStatusFilter('CBT')">
+                        CBT (<span id="cnt-cbt">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-info text-dark filter-pill" data-status="FR" onclick="TC.app.setStatusFilter('FR')" title="Feature Request">
+                        FR (<span id="cnt-fr">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary filter-pill" data-status="TBD" onclick="TC.app.setStatusFilter('TBD')" title="To Be Discussed">
+                        TBD (<span id="cnt-tbd">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-retest fw-bold filter-pill" data-status="FIX-RETEST" onclick="TC.app.setStatusFilter('FIX-RETEST')" title="Fixed – Ready for Retest">
+                        FIX-Retest (<span id="cnt-fix-retest">0</span>)
+                    </button>
+                </div>
+
+                <div class="d-none flex-wrap align-items-center gap-2" id="master-filter-bar">
+                    <button class="btn btn-sm btn-dark filter-pill active" data-mstatus="ALL" onclick="TC.app.setMasterStatusFilter('ALL')">
+                        <span data-i18n="tc_filter_all">Alle</span> (<span id="cnt-m-all">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-success filter-pill" data-mstatus="ACTIVE" onclick="TC.app.setMasterStatusFilter('ACTIVE')">
+                        <span data-i18n="tc_status_active">Aktiv</span> (<span id="cnt-m-active">0</span>)
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary filter-pill" data-mstatus="INACTIVE" onclick="TC.app.setMasterStatusFilter('INACTIVE')">
+                        <span data-i18n="tc_status_inactive">Inaktiv</span> (<span id="cnt-m-inactive">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <select id="sel-module" class="form-select form-select-sm" style="width: 185px;" onchange="TC.app.onFilterChange()">
+                    <option value="ALL" data-i18n="tc_all_modules">Alle Module</option>
+                </select>
+                <select id="sel-tester" class="form-select form-select-sm" style="width: 170px;" onchange="TC.app.onFilterChange()">
+                    <option value="ALL" data-i18n="tc_all_testers">Alle Tester</option>
+                </select>
+                <input type="text" id="inp-search" class="form-control form-control-sm" style="width: 215px;" data-i18n-placeholder="tc_search_placeholder" placeholder="Suche (#0033, Text...)" oninput="TC.app.onFilterChange()">
+            </div>
+        </div>
+
+        <div class="card-body border-top bg-white py-2 px-3 d-none flex-wrap align-items-center gap-2" id="master-pool-filter-bar">
+            <div class="input-group input-group-sm" style="width: auto;">
+                <span class="input-group-text bg-light fw-bold" data-i18n="tc_filter_critical">Teststand</span>
+                <select id="sel-m-critical" class="form-select" style="width: 145px;" onchange="TC.app.onFilterChange()">
+                    <option value="ALL" data-i18n="tc_filter_any_status">Alle Stände</option>
+                    <option value="UNTESTED" data-i18n="tc_untested">Ungetestet</option>
+                    <option value="OPEN">OPEN</option>
+                    <option value="OK">OK</option>
+                    <option value="NOK">NOK</option>
+                    <option value="FIX-RETEST">FIX-Retest</option>
+                    <option value="FR">FR</option>
+                    <option value="TBD">TBD</option>
+                    <option value="CBT">CBT</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm" style="width: auto;">
+                <span class="input-group-text bg-light fw-bold" data-i18n="tc_filter_tested_by">Bei Tester</span>
+                <select id="sel-m-tested-by" class="form-select" style="width: 155px;" onchange="TC.app.onFilterChange()"></select>
+                <span class="input-group-text bg-light" data-i18n="tc_filter_with_result">mit Ergebnis</span>
+                <select id="sel-m-tested-status" class="form-select" style="width: 125px;" onchange="TC.app.onFilterChange()">
+                    <option value="ANY" data-i18n="tc_filter_any_result">Beliebig</option>
+                    <option value="OK">OK</option>
+                    <option value="NOK">NOK</option>
+                    <option value="FIX-RETEST">FIX-Retest</option>
+                    <option value="FR">FR</option>
+                    <option value="TBD">TBD</option>
+                    <option value="CBT">CBT</option>
+                    <option value="OPEN">OPEN</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm" style="width: auto;">
+                <span class="input-group-text bg-light fw-bold" data-i18n="tc_filter_not_at_tester">Noch nicht bei</span>
+                <select id="sel-m-not-at" class="form-select" style="width: 155px;" onchange="TC.app.onFilterChange()"></select>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" onclick="TC.app.resetMasterPoolFilters()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="tc_filter_reset">Filter zurücksetzen</span>
+            </button>
+        </div>
+
+        <div class="card-footer bg-light border-top py-2 px-3 d-none flex-wrap align-items-center justify-content-between gap-2" id="master-bulk-bar">
+            <div class="small fw-bold text-secondary">
+                <i class="bi bi-check2-square text-primary me-1"></i>
+                <span id="cnt-master-selected">0</span> <span data-i18n="tc_selected_count">Testfälle ausgewählt</span>
+                <button type="button" class="btn btn-link btn-sm py-0 ms-2" onclick="TC.app.toggleAllMasterSelection(true)" data-i18n="tc_select_all_filtered">Alle sichtbaren</button>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="input-group input-group-sm" style="width: auto;">
+                    <span class="input-group-text bg-white fw-bold" data-i18n="tc_assign_to_tester">Geplant für</span>
+                    <select id="sel-bulk-planned-tester" class="form-select" style="width: 165px;"></select>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary fw-bold" onclick="TC.app.assignSelectedToActiveCycle()">
+                    <i class="bi bi-box-arrow-in-right me-1"></i><span data-i18n="tc_add_to_current_cycle">Dem aktuellen Zyklus hinzufügen</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-dark fw-bold" onclick="TC.app.createCycleFromSelected()">
+                    <i class="bi bi-plus-circle me-1"></i><span data-i18n="tc_new_cycle_from_selection">Neuer Zyklus aus Auswahl</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 bg-white">
+                <thead class="table-light text-muted small text-uppercase" id="tc-thead">
+                    <tr>
+                        <th class="ps-3" style="width: 80px;">ID</th>
+                        <th style="width: 130px;" data-i18n="tc_col_module">Modul</th>
+                        <th style="width: 21%;" data-i18n="tc_col_desc">Beschreibung &amp; Schritte</th>
+                        <th style="width: 19%;" data-i18n="tc_col_outcome">Erwartetes Ergebnis</th>
+                        <th style="width: 100px;" data-i18n="tc_col_result">Ergebnis</th>
+                        <th style="width: 85px;" data-i18n="tc_col_planned_tester">Geplant</th>
+                        <th style="width: 85px;" data-i18n="tc_col_tester">Getestet von</th>
+                        <th style="width: 22%;" data-i18n="tc_col_notes">Follow Up / Dev-Kommentar</th>
+                        <th class="text-end pe-3" style="width: 150px;" data-i18n="tc_col_actions">Aktion</th>
+                    </tr>
+                </thead>
+                <tbody id="tc-tbody">
+                    <tr><td colspan="9" class="text-center py-5 text-muted" data-i18n="tc_loading">Lade Testfälle...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="tc-modal-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/i18n.js?v=7"></script>
+<script src="js/api.js?v=8"></script>
+<script src="js/ui.js?v=8"></script>
+<script src="js/modals.js?v=8"></script>
+<script src="js/modals_admin.js?v=7"></script>
+<script src="js/help.js?v=1"></script>
+<script src="js/app.js?v=10"></script>
+<script>TC.i18n.load();</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Build outputs & cached third-party assets
+dist/
+packaging/vendor-cache/
+
+# Local / temporary files
+info4gemini.txt
+__pycache__/
+*.py[cod]
+*.bak
+*.swp
+*~
+.DS_Store
+
+# Runtime data & local secrets
+*.env
+*.db
+*.db-shm
+*.db-wal
+venv/
+.venv/

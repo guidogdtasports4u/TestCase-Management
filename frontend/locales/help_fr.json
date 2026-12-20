@@ -1,0 +1,214 @@
+{
+  "title": "Testcase Manager – Manuel",
+  "subtitle": "Utilisation, contrôle à quatre yeux, gestion des testeurs et archivage des tours",
+  "version_note": "Mise à jour : décembre 2026 | Faire Ctrl + Shift + R après une mise à jour.",
+  "search_placeholder": "Rechercher dans le manuel...",
+  "open_standalone": "Vue imprimable",
+  "print_btn": "Imprimer",
+  "back_btn": "Retour au gestionnaire",
+  "no_results": "Aucune section correspondante.",
+  "toc_title": "Sommaire",
+  "sections": [
+    {
+      "id": "overview",
+      "icon": "bi-compass",
+      "title": "1. Vue d'ensemble et principe",
+      "paragraphs": [
+        "Le gestionnaire sépare le Catalogue maître permanent (tous les cas de test par application) des cycles de test. Rien n'est supprimé lors d'un nouveau tour."
+      ],
+      "bullets": [
+        "Barre supérieure : choix de l'App (+ création ; caractères A-Z, 0-9, _, -), Cycle actif, Testeur et Langue (DE, EN, ES, FR, IT, PL).",
+        "Cycles / Tours : clôturer, rouvrir, archiver un cycle ou archiver tout le tour pour repartir à zéro.",
+        "Nouveau cycle : créer une exécution depuis le Catalogue maître (avec testeur prévu optionnel).",
+        "Testcase + : ajouter un cas maître (ID vide généré automatiquement en #0001, etc.).",
+        "Export CSV et Aide (?) : exporte le cycle actuel ou ouvre ce manuel.",
+        "Démarrage sans application : Une nouvelle installation démarre avec 'Aucune app'. Créez la première application avec '+' près de la liste App ou directement via 'Testcase +'."
+      ]
+    },
+    {
+      "id": "statuses",
+      "icon": "bi-tags",
+      "title": "2. Statuts et ordre de criticité",
+      "paragraphs": [
+        "Dans le Catalogue maître, la colonne « État du test » affiche le statut le plus critique parmi les cycles actifs (non archivés) et les pastilles par testeur."
+      ],
+      "table": {
+        "headers": [
+          "Statut",
+          "Signification",
+          "Rang"
+        ],
+        "rows": [
+          [
+            "NOK",
+            "Échec – défaut détecté (criticité maximale).",
+            "1"
+          ],
+          [
+            "FIX-RETEST",
+            "Corrigé – prêt pour retest (FIX-Retest).",
+            "2"
+          ],
+          [
+            "FR",
+            "Demande d'évolution (Feature Request).",
+            "3"
+          ],
+          [
+            "TBD",
+            "À discuter / clarifier.",
+            "4"
+          ],
+          [
+            "CBT",
+            "Impossible à tester pour le moment.",
+            "5"
+          ],
+          [
+            "OK",
+            "Validé avec succès.",
+            "6"
+          ],
+          [
+            "OPEN",
+            "Ouvert / attribué, non finalisé.",
+            "7"
+          ],
+          [
+            "UNTESTED",
+            "Absent de tout cycle actif.",
+            "8"
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "info",
+        "title": "Règle d'agrégation",
+        "text": "Par testeur et dans le tour actif, seul le dernier résultat compte. Un OK plus récent dans Test-02 remplace un ancien NOK de Test-01. Sans « Effectué par », « Prévu » est utilisé. Les lignes OPEN non attribuées n'écrasent pas les résultats nommés."
+      }
+    },
+    {
+      "id": "cycle-view",
+      "icon": "bi-play-circle",
+      "title": "3. Vue Cycle (exécuter et évaluer)",
+      "bullets": [
+        "Pastilles de filtre avec compteurs en direct : Tous, Ouvert, OK, NOK, CBT, FR, TBD, FIX-Retest.",
+        "Filtres combinables module, testeur (dont Non attribué) et recherche. Un clic sur un badge module/testeur active ou retire le filtre.",
+        "Modifier (crayon) : résultat, prévu, effectué par, cas liés, Follow Up et Comment Dev. Masqué sur les cycles archivés.",
+        "Résultats (icône graphique) : état par testeur, toutes les entrées actives et tours archivés dépliables.",
+        "Historique (horloge) et Données de base (engrenage).",
+        "Synchronisation testeur et cycle : Changer de testeur dans l'en-tête charge automatiquement son cycle ouvert le plus récent (sinon 'Aucun cycle de test attribué (code)' s'affiche). Lors d'un changement de cycle, le filtre testeur du tableau n'est réinitialisé que si ce testeur est absent du nouveau cycle."
+      ]
+    },
+    {
+      "id": "master-view",
+      "icon": "bi-database-gear",
+      "title": "4. Catalogue maître et filtres du pool",
+      "bullets": [
+        "Filtre d'activité : Tous, Actif, Inactif.",
+        "Filtre État : filtre selon le badge critique (Non testé, NOK, OK, FIX-Retest...).",
+        "Par testeur + avec résultat : sélectionne les cas dont le dernier statut du testeur correspond (ex. T1 avec OK).",
+        "Pas encore attribué à : exclut les cas déjà présents chez ce testeur dans un cycle actif.",
+        "Barre d'action groupée : cases à cocher (« Tous visibles »), « Attribuer à » optionnel, « Ajouter au cycle actuel » ou « Nouveau cycle depuis la sélection »."
+      ]
+    },
+    {
+      "id": "four-eyes",
+      "icon": "bi-people",
+      "title": "5. Flux de travail : passage à un second testeur",
+      "steps": [
+        "Passer dans « Catalogue maître (Base) ».",
+        "Filtrer : Par testeur = « T1 – Tester 1 », avec résultat = « OK », Pas encore attribué à = « T2 – Tester 2 ».",
+        "Cliquer sur « Tous visibles » (ou cocher des cas précis).",
+        "Choisir « T2 – Tester 2 » dans « Attribuer à ».",
+        "Cliquer sur « Nouveau cycle depuis la sélection » (ex. « Test-03-T2 ») ou « Ajouter au cycle actuel »."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Astuce retest",
+        "text": "La fenêtre « Nouveau cycle » propose un bouton rapide pour ne sélectionner que NOK / CBT / FR / TBD / FIX-Retest / Ouvert du cycle courant."
+      }
+    },
+    {
+      "id": "testers",
+      "icon": "bi-person-badge",
+      "title": "6. Gestion des testeurs",
+      "bullets": [
+        "Accessible via l'icône personnes à côté du sélecteur de testeur.",
+        "Une nouvelle installation démarre sans testeur : créez simplement vos propres codes et noms ici.",
+        "Créer (code 1-20 caractères A-Z, 0-9, _ ou - + nom), renommer ou désactiver (reste visible dans l'historique).",
+        "Sélection automatique du cycle : Au démarrage et lors du changement de testeur dans l'en-tête, la vue ouvre son dernier cycle ouvert ; sans cycle ouvert, la sélection reste vide ('Aucun cycle de test attribué')."
+      ]
+    },
+    {
+      "id": "cycles-archive",
+      "icon": "bi-archive",
+      "title": "7. Clôturer un cycle vs. archiver un tour",
+      "table": {
+        "headers": [
+          "Action",
+          "Effet",
+          "Quand l'utiliser"
+        ],
+        "rows": [
+          [
+            "Clôturer",
+            "Empêche d'ajouter des cas ; les résultats restent visibles dans le Catalogue maître.",
+            "Quand le 1er testeur a fini avant de transmettre au 2e."
+          ],
+          [
+            "Archiver (unique)",
+            "Place le cycle en lecture seule sous un libellé de tour. Rien n'est supprimé.",
+            "Pour retirer un ancien cycle de la liste active."
+          ],
+          [
+            "Archiver le tour",
+            "Archive tous les cycles actifs de l'app ; le Catalogue maître repart en Non testé.",
+            "Après validation complète avant une refonte."
+          ],
+          [
+            "Restaurer",
+            "Remet un cycle archivé dans le tour actif.",
+            "En cas d'archivage involontaire."
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "warning",
+        "title": "Noms de cycles uniques",
+        "text": "Les noms doivent rester uniques par app (archives incluses). Utilisez par ex. « R2-Test-01 » pour le tour suivant."
+      }
+    },
+    {
+      "id": "export-i18n",
+      "icon": "bi-download",
+      "title": "8. Export CSV, historique et langues",
+      "bullets": [
+        "Export CSV : fichier UTF-8 avec BOM séparé par point-virgule dans la langue sélectionnée.",
+        "Historique : journalise chaque changement de statut et d'attribution.",
+        "Langues : DE, EN, ES, FR, IT, PL dans l'en-tête.",
+        "Boîtes de dialogue : modales intégrées uniquement (seule l'impression utilise la boîte système)."
+      ]
+    },
+    {
+      "id": "install-config",
+      "icon": "bi-hdd-stack",
+      "title": "9. Installation, configuration et sauvegardes",
+      "paragraphs": [
+        "Le paquet Debian (.deb) installe Testcase Manager de façon autonome sur Ubuntu et Linux Mint (service testcase-manager.service, URL par défaut : http://127.0.0.1:8020/)."
+      ],
+      "bullets": [
+        "Base de données (SQLite par défaut) : Fonctionne sans serveur dédié avec /var/lib/testcase-manager/testcases.db. Pour MySQL ou MariaDB, définissez TC_DB_MODE=mysql à l'installation ou basculez plus tard.",
+        "Environnement Python (auto / system / venv) : Vérifie automatiquement les paquets système (SQLAlchemy >= 2, Pydantic >= 2). En cas de manque, crée un environnement isolé dans /var/lib/testcase-manager/venv.",
+        "Reconfigurer : sudo testcase-manager-configure lance un menu interactif. Options : --db sqlite|mysql, --python-mode auto|system|venv, --host, --port, --enable-nginx, --check ou --recheck.",
+        "Configuration Nginx optionnelle : --enable-nginx copie testcase-manager.conf dans /etc/nginx/snippets/ ; ajoutez include snippets/testcase-manager.conf; au bloc server, testez avec sudo nginx -t puis rechargez Nginx.",
+        "Sauvegardes : Configuration dans /etc/testcase-manager/config.env, données dans /var/lib/testcase-manager/. Sauvegardez régulièrement testcases.db (ou via mysqldump pour MySQL/MariaDB)."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Mises à jour et désinstallation",
+        "text": "Le fichier config.env existant est conservé lors des mises à jour. Même avec apt purge, /var/lib/testcase-manager/testcases.db n'est pas supprimée par sécurité."
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "title": "Testcase Manager – Manuale",
+  "subtitle": "Utilizzo, doppio controllo, gestione tester e archiviazione turni",
+  "version_note": "Aggiornato: dicembre 2026 | Premi Ctrl + Shift + R dopo gli aggiornamenti.",
+  "search_placeholder": "Cerca nel manuale...",
+  "open_standalone": "Vista stampa",
+  "print_btn": "Stampa",
+  "back_btn": "Torna al gestore",
+  "no_results": "Nessuna sezione trovata.",
+  "toc_title": "Indice",
+  "sections": [
+    {
+      "id": "overview",
+      "icon": "bi-compass",
+      "title": "1. Panoramica e principio base",
+      "paragraphs": [
+        "Il gestore separa il Catalogo master permanente (tutti i casi base per app) dai singoli cicli di test. Avviando un nuovo turno non viene eliminato nulla."
+      ],
+      "bullets": [
+        "Barra superiore: selezione App (+ crea nuova app; ammessi: A-Z, 0-9, _, -), Ciclo attivo, Tester e Lingua (DE, EN, ES, FR, IT, PL).",
+        "Cicli / Turni: chiudi, riapri, archivia singoli cicli oppure archivia l'intero turno per ripartire da zero.",
+        "Nuovo ciclo: crea un nuovo giro dal Catalogo master (con tester previsto opzionale).",
+        "Testcase +: crea un nuovo caso master (ID vuoto autogenerato come #0001 ecc.).",
+        "Esporta CSV e Guida (?): esporta il ciclo corrente o apre questo manuale.",
+        "Avvio senza app: Una nuova installazione parte vuota mostrando 'Nessuna app'. Crea la prima app con '+' accanto al menu App oppure direttamente con 'Testcase +'."
+      ]
+    },
+    {
+      "id": "statuses",
+      "icon": "bi-tags",
+      "title": "2. Stati e ordine di criticità",
+      "paragraphs": [
+        "Nel Catalogo master la colonna 'Stato test' mostra lo stato più critico tra i cicli attivi (non archiviati) e i chip per singolo tester."
+      ],
+      "table": {
+        "headers": [
+          "Stato",
+          "Significato",
+          "Priorità"
+        ],
+        "rows": [
+          [
+            "NOK",
+            "Fallito – anomalia rilevata (massima criticità).",
+            "1"
+          ],
+          [
+            "FIX-RETEST",
+            "Risolto – pronto per nuovo test (FIX-Retest).",
+            "2"
+          ],
+          [
+            "FR",
+            "Richiesta di funzionalità (Feature Request).",
+            "3"
+          ],
+          [
+            "TBD",
+            "Da discutere / chiarire.",
+            "4"
+          ],
+          [
+            "CBT",
+            "Non testabile al momento.",
+            "5"
+          ],
+          [
+            "OK",
+            "Superato con successo.",
+            "6"
+          ],
+          [
+            "OPEN",
+            "Aperto / assegnato, non ancora completato.",
+            "7"
+          ],
+          [
+            "UNTESTED",
+            "Non presente in alcun ciclo attivo.",
+            "8"
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "info",
+        "title": "Regola di aggregazione",
+        "text": "Per ogni tester nel turno attivo conta solo l'esito più recente. Un OK successivo in Test-02 sostituisce un vecchio NOK in Test-01. Senza 'Eseguito da' vale 'Pianificato'. Le righe OPEN non assegnate non sovrascrivono i risultati nominali."
+      }
+    },
+    {
+      "id": "cycle-view",
+      "icon": "bi-play-circle",
+      "title": "3. Vista Ciclo (eseguire e valutare)",
+      "bullets": [
+        "Filtri di stato con contatori live: Tutti, Aperto, OK, NOK, CBT, FR, TBD, FIX-Retest.",
+        "Filtri combinabili per modulo, tester (incluso Non assegnato) e testo. Un clic sul badge di modulo o tester attiva/disattiva il filtro.",
+        "Modifica (matita): risultato, pianificato, eseguito da, casi collegati, Follow Up e Comment Dev. Nascosto sui cicli archiviati.",
+        "Risultati (icona dati): stato per tester, tutte le voci attive e turni archiviati apribili.",
+        "Storico (orologio) e Dati master (ingranaggio).",
+        "Sincronizzazione tester e ciclo: Cambiare tester nell'intestazione carica automaticamente il suo ciclo aperto più recente (altrimenti viene mostrato 'Nessun ciclo di test assegnato (sigla)'). Cambiando ciclo, il filtro tester della tabella viene azzerato solo se il tester manca nel nuovo ciclo."
+      ]
+    },
+    {
+      "id": "master-view",
+      "icon": "bi-database-gear",
+      "title": "4. Catalogo master e filtri pool",
+      "bullets": [
+        "Filtro attività: Tutti, Attivo, Inattivo.",
+        "Stato test: filtra in base al badge più critico (Non testato, NOK, OK, FIX-Retest...).",
+        "Per tester + con risultato: seleziona casi il cui ultimo stato di quel tester corrisponde (es. T1 con OK).",
+        "Non ancora assegnato a: esclude i casi già assegnati al tester in cicli attivi.",
+        "Barra azioni massive: caselle ('Tutti visibili'), 'Assegna a' opzionale, 'Aggiungi al ciclo corrente' o 'Nuovo ciclo dalla selezione'."
+      ]
+    },
+    {
+      "id": "four-eyes",
+      "icon": "bi-people",
+      "title": "5. Flusso: passaggio al secondo tester",
+      "steps": [
+        "Passa a 'Catalogo master (Base)'.",
+        "Imposta: Per tester = 'T1 – Tester 1', con risultato = 'OK', Non ancora assegnato a = 'T2 – Tester 2'.",
+        "Clicca 'Tutti visibili' (o seleziona singole righe).",
+        "Scegli 'T2 – Tester 2' in 'Assegna a'.",
+        "Clicca 'Nuovo ciclo dalla selezione' (es. 'Test-03-T2') oppure 'Aggiungi al ciclo corrente'."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Suggerimento retest",
+        "text": "La finestra 'Nuovo ciclo' include un pulsante rapido per selezionare solo NOK / CBT / FR / TBD / FIX-Retest / Aperto dal ciclo attuale."
+      }
+    },
+    {
+      "id": "testers",
+      "icon": "bi-person-badge",
+      "title": "6. Gestione tester",
+      "bullets": [
+        "Accessibile tramite l'icona persone accanto al menu tester nella barra superiore.",
+        "Una nuova installazione parte senza tester: crea semplicemente qui le tue sigle e i tuoi nomi.",
+        "Creazione (sigla 1-20 caratteri A-Z, 0-9, _ o - e nome), rinomina o disattivazione (resta visibile nello storico).",
+        "Selezione automatica del ciclo: All'avvio e al cambio del tester nell'intestazione, la vista apre il suo ultimo ciclo aperto; in assenza di cicli aperti, la selezione resta vuota ('Nessun ciclo di test assegnato')."
+      ]
+    },
+    {
+      "id": "cycles-archive",
+      "icon": "bi-archive",
+      "title": "7. Chiudere cicli vs. archiviare turni",
+      "table": {
+        "headers": [
+          "Azione",
+          "Effetto",
+          "Quando usarla"
+        ],
+        "rows": [
+          [
+            "Chiudi",
+            "Impedisce nuove aggiunte; i risultati restano visibili nel Catalogo master.",
+            "Quando il primo tester ha finito prima del passaggio al secondo."
+          ],
+          [
+            "Archivia (singolo)",
+            "Sposta il ciclo in archivio sola lettura. Nulla viene eliminato.",
+            "Per nascondere un vecchio ciclo dall'elenco attivo."
+          ],
+          [
+            "Archivia turno",
+            "Archivia tutti i cicli attivi dell'app; il Catalogo master riparte da Non testato.",
+            "Dopo l'approvazione completa prima di una grande revisione."
+          ],
+          [
+            "Ripristina",
+            "Riporta un ciclo archiviato nel turno attivo.",
+            "In caso di archiviazione errata."
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "warning",
+        "title": "Nomi univoci",
+        "text": "I nomi dei cicli devono restare univoci per app (inclusi gli archiviati). Usa es. 'R2-Test-01' per il turno successivo."
+      }
+    },
+    {
+      "id": "export-i18n",
+      "icon": "bi-download",
+      "title": "8. Esportazione CSV, storico e lingue",
+      "bullets": [
+        "CSV: file UTF-8 con BOM separato da punto e virgola nella lingua attiva.",
+        "Storico: traccia permanentemente ogni variazione di stato e assegnazione.",
+        "Lingue: DE, EN, ES, FR, IT, PL dalla barra superiore.",
+        "Finestre: solo modali integrate (la stampa usa la finestra di sistema)."
+      ]
+    },
+    {
+      "id": "install-config",
+      "icon": "bi-hdd-stack",
+      "title": "9. Installazione, configurazione e backup",
+      "paragraphs": [
+        "Il pacchetto Debian (.deb) installa Testcase Manager in autonomia su Ubuntu e Linux Mint (servizio testcase-manager.service, URL predefinito: http://127.0.0.1:8020/)."
+      ],
+      "bullets": [
+        "Database (SQLite predefinito): Funziona senza server DB separato con /var/lib/testcase-manager/testcases.db. Per MySQL o MariaDB imposta TC_DB_MODE=mysql in installazione o passa dopo.",
+        "Runtime Python (auto / system / venv): Verifica automaticamente i pacchetti di sistema (SQLAlchemy >= 2, Pydantic >= 2). Se manca qualcosa, crea un ambiente isolato in /var/lib/testcase-manager/venv.",
+        "Riconfigurare: sudo testcase-manager-configure apre un menu interattivo. Opzioni: --db sqlite|mysql, --python-mode auto|system|venv, --host, --port, --enable-nginx, --check o --recheck.",
+        "Snippet Nginx opzionale: --enable-nginx copia testcase-manager.conf in /etc/nginx/snippets/; aggiungi include snippets/testcase-manager.conf; nel blocco server, verifica con sudo nginx -t e ricarica Nginx.",
+        "Backup: Configurazione in /etc/testcase-manager/config.env e dati in /var/lib/testcase-manager/. Salva regolarmente testcases.db (o usa mysqldump per MySQL/MariaDB)."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Aggiornamenti e rimozione",
+        "text": "Il file config.env esistente viene mantenuto durante gli aggiornamenti. Anche con apt purge, /var/lib/testcase-manager/testcases.db resta salvato per sicurezza."
+      }
+    }
+  ]
+}

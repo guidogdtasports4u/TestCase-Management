@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "purge" ] && [ -e /usr/share/debconf/confmodule ]; then
+    # shellcheck disable=SC1091
+    . /usr/share/debconf/confmodule
+    db_purge || true
+    db_stop
+fi
+
+if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+
+if [ "$1" = "purge" ]; then
+    rm -rf /etc/testcase-manager /var/lib/testcase-manager/venv /var/lib/testcase-manager/runtime.env
+    if [ -f /var/lib/testcase-manager/testcases.db ]; then
+        echo "Hinweis: SQLite-Datenbank blieb zum Schutz erhalten: /var/lib/testcase-manager/testcases.db" >&2
+    fi
+fi
+
+exit 0

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "configure" ]; then
+    DB_MODE="${TC_DB_MODE:-sqlite}"
+    if [ -e /usr/share/debconf/confmodule ]; then
+        # shellcheck disable=SC1091
+        . /usr/share/debconf/confmodule
+        if db_get testcase-manager/db_mode; then
+            case "$RET" in
+                sqlite|mysql) DB_MODE="$RET" ;;
+            esac
+        fi
+        db_stop
+    fi
+    TC_DB_MODE_OVERRIDE="$DB_MODE" /usr/lib/testcase-manager/setup.sh --postinst
+fi
+
+exit 0

@@ -1,0 +1,215 @@
+{
+  "title": "Testcase Manager – Manual",
+  "subtitle": "Uso, principio de cuatro ojos, gestión de probadores y archivo de rondas",
+  "version_note": "Actualizado: diciembre de 2026 | Pulse Ctrl + Shift + R tras actualizaciones.",
+  "search_placeholder": "Buscar en el manual...",
+  "open_standalone": "Vista de impresión",
+  "print_btn": "Imprimir",
+  "back_btn": "Volver al gestor",
+  "no_results": "No se encontraron secciones coincidentes.",
+  "toc_title": "Índice",
+  "sections": [
+    {
+      "id": "overview",
+      "icon": "bi-compass",
+      "title": "1. Resumen y concepto básico",
+      "paragraphs": [
+        "El gestor separa el Catálogo maestro permanente (todos los casos base por app) de los ciclos de prueba individuales. Nunca se borran datos al iniciar una nueva ronda."
+      ],
+      "bullets": [
+        "Barra superior: Selección de App (+ crea una nueva; permitido: A-Z, 0-9, _, -), Ciclo activo, Probador y Lenguaje (DE, EN, ES, FR, IT, PL).",
+        "Ciclos / Rondas: Cerrar, reabrir, archivar ciclos individuales o archivar toda la ronda para reiniciar a cero.",
+        "Nuevo ciclo: Crear una nueva ejecución desde el Catálogo maestro (con probador opcional).",
+        "Testcase +: Crear un nuevo caso maestro (ID vacío se autogenera como #0001, etc.).",
+        "Exportación CSV y Ayuda (?): Exporta el ciclo actual o abre este manual.",
+        "Inicio vacío sin apps: Una instalación nueva comienza mostrando 'Sin app'. Crea la primera app con '+' junto al desplegable App o directamente desde 'Testcase +'."
+      ]
+    },
+    {
+      "id": "statuses",
+      "icon": "bi-tags",
+      "title": "2. Estados y orden de criticidad",
+      "paragraphs": [
+        "En el Catálogo maestro, 'Estado de prueba' muestra el resultado más crítico entre los ciclos activos (no archivados) junto con fichas por probador (p. ej. T1: OK, T2: OPEN)."
+      ],
+      "table": {
+        "headers": [
+          "Estado",
+          "Significado",
+          "Prioridad"
+        ],
+        "rows": [
+          [
+            "NOK",
+            "Fallido – defecto encontrado (máxima criticidad).",
+            "1"
+          ],
+          [
+            "FIX-RETEST",
+            "Corregido – listo para nueva prueba (FIX-Retest).",
+            "2"
+          ],
+          [
+            "FR",
+            "Solicitud de función (Feature Request).",
+            "3"
+          ],
+          [
+            "TBD",
+            "Pendiente de discusión / aclaración.",
+            "4"
+          ],
+          [
+            "CBT",
+            "No se puede probar actualmente.",
+            "5"
+          ],
+          [
+            "OK",
+            "Aprobado correctamente.",
+            "6"
+          ],
+          [
+            "OPEN",
+            "Abierto / asignado, aún sin finalizar.",
+            "7"
+          ],
+          [
+            "UNTESTED",
+            "No incluido en ningún ciclo activo.",
+            "8"
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "info",
+        "title": "Regla de agregación",
+        "text": "Por probador dentro de la ronda activa solo cuenta el registro más reciente. Un OK posterior en Test-02 sustituye a un NOK anterior de Test-01. Si falta 'Realizado por', se usa 'Planificado'. Las filas OPEN sin asignar no sobrescriben resultados con probador."
+      }
+    },
+    {
+      "id": "cycle-view",
+      "icon": "bi-play-circle",
+      "title": "3. Vista de ciclo (ejecutar y evaluar)",
+      "bullets": [
+        "Filtros por estado con contadores en vivo: Todos, Abierto, OK, NOK, CBT, FR, TBD y FIX-Retest.",
+        "Filtros combinables de módulo, probador (incl. Sin asignar) y búsqueda de texto. Hacer clic en una insignia de módulo o probador activa o desactiva el filtro.",
+        "Editar (lápiz): Abre el modal de evaluación (resultado, planificado, realizado por, relacionados, Follow Up y Comment Dev). Oculto en ciclos archivados.",
+        "Resultados (icono de datos): Estado por probador, todas las entradas activas y rondas archivadas desplegables.",
+        "Historial (reloj) y Datos maestros (engranaje): Registro completo de cambios y edición del caso base.",
+        "Sincronización de probador y ciclo: Al cambiar de probador en la cabecera se carga automáticamente su ciclo abierto más reciente (si no hay ninguno, se muestra 'Ningún ciclo de prueba asignado (código)'). Al cambiar de ciclo, el filtro de probador de la tabla solo se reinicia si ese probador no está en el nuevo ciclo."
+      ]
+    },
+    {
+      "id": "master-view",
+      "icon": "bi-database-gear",
+      "title": "4. Catálogo maestro y filtros del pool",
+      "bullets": [
+        "Filtro de actividad: Todos, Activo o Inactivo.",
+        "Estado de prueba: Filtra por la insignia más crítica (Sin probar, NOK, OK, FIX-Retest...).",
+        "Por probador + con resultado: Filtra casos donde el último estado del probador coincide (p. ej. T1 con OK).",
+        "Aún no asignado a: Excluye casos donde ese probador ya figure en algún ciclo activo.",
+        "Barra masiva: Casillas ('Todos visibles'), 'Asignar a' opcional, 'Añadir al ciclo actual' o 'Nuevo ciclo desde selección'.",
+        "Hacer clic en la celda 'Estado de prueba' abre el modal de Resultados."
+      ]
+    },
+    {
+      "id": "four-eyes",
+      "icon": "bi-people",
+      "title": "5. Flujo: entrega a un segundo probador",
+      "steps": [
+        "Cambiar a 'Catálogo maestro (Base)'.",
+        "Configurar: Por probador = 'T1 – Tester 1', con resultado = 'OK', Aún no asignado a = 'T2 – Tester 2'.",
+        "Pulsar 'Todos visibles' (o marcar casos concretos).",
+        "Seleccionar 'T2 – Tester 2' en 'Asignar a'.",
+        "Pulsar 'Nuevo ciclo desde selección' (p. ej. 'Test-03-T2') o 'Añadir al ciclo actual'."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Consejo para re-tests",
+        "text": "El modal 'Nuevo ciclo' incluye un botón rápido para marcar solo NOK / CBT / FR / TBD / FIX-Retest / Abierto del ciclo actual."
+      }
+    },
+    {
+      "id": "testers",
+      "icon": "bi-person-badge",
+      "title": "6. Gestión de probadores",
+      "bullets": [
+        "Icono de personas junto al desplegable de probador en la cabecera.",
+        "Una instalación nueva comienza sin probadores: crea aquí tus propios códigos y nombres.",
+        "Crear (código 1-20 caracteres A-Z, 0-9, _ o - y nombre), renombrar o marcar inactivo (sigue visible en históricos, pero no en nuevas asignaciones).",
+        "Selección automática de ciclo: Al iniciar y al cambiar de probador en la cabecera, la vista abre su último ciclo abierto; sin ciclo abierto, la selección queda vacía ('Ningún ciclo de prueba asignado')."
+      ]
+    },
+    {
+      "id": "cycles-archive",
+      "icon": "bi-archive",
+      "title": "7. Cerrar ciclos vs. archivar rondas",
+      "table": {
+        "headers": [
+          "Acción",
+          "Efecto",
+          "Cuándo usarla"
+        ],
+        "rows": [
+          [
+            "Cerrar",
+            "Impide añadir más casos; los resultados siguen visibles en el Catálogo maestro.",
+            "Al terminar el primer probador antes de pasar el pool al segundo."
+          ],
+          [
+            "Archivar (individual)",
+            "Pasa el ciclo a archivo de solo lectura. No se borra nada.",
+            "Para ocultar un ciclo antiguo de la vista activa."
+          ],
+          [
+            "Archivar ronda",
+            "Archiva todos los ciclos activos de la app y reinicia el Catálogo maestro a Sin probar.",
+            "Tras la aceptación completa antes de una revisión mayor."
+          ],
+          [
+            "Restaurar",
+            "Devuelve un ciclo archivado a la ronda activa.",
+            "En caso de archivo accidental."
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "warning",
+        "title": "Nombres únicos",
+        "text": "Los nombres de ciclo son únicos por app (incluidos los archivados). Use p. ej. 'R2-Test-01' para la siguiente ronda."
+      }
+    },
+    {
+      "id": "export-i18n",
+      "icon": "bi-download",
+      "title": "8. CSV, historial e idiomas",
+      "bullets": [
+        "Exportación CSV: Archivo UTF-8 con BOM separado por punto y coma en el idioma activo.",
+        "Historial: Registra cambios de estado y asignación con fecha, ciclo, transición, probador y comentarios.",
+        "Idiomas: Selector DE, EN, ES, FR, IT, PL en la barra superior para interfaz, manual y traducciones disponibles.",
+        "Diálogos: Todos los avisos usan modales propios; solo la impresión usa el diálogo del sistema."
+      ]
+    },
+    {
+      "id": "install-config",
+      "icon": "bi-hdd-stack",
+      "title": "9. Instalación, configuración y copias de seguridad",
+      "paragraphs": [
+        "El paquete Debian (.deb) instala Testcase Manager de forma autónoma en Ubuntu y Linux Mint (servicio testcase-manager.service, URL predeterminada: http://127.0.0.1:8020/)."
+      ],
+      "bullets": [
+        "Base de datos (SQLite por defecto): Funciona sin servidor de BD adicional usando /var/lib/testcase-manager/testcases.db. Para MySQL o MariaDB, usa TC_DB_MODE=mysql al instalar o cámbialo después.",
+        "Entorno Python (auto / system / venv): Comprueba automáticamente los paquetes del sistema (SQLAlchemy >= 2, Pydantic >= 2). Si falta algo, crea un entorno aislado en /var/lib/testcase-manager/venv.",
+        "Reconfigurar: sudo testcase-manager-configure abre un menú interactivo. Opciones directas: --db sqlite|mysql, --python-mode auto|system|venv, --host, --port, --enable-nginx, --check o --recheck.",
+        "Snippet opcional de Nginx: --enable-nginx copia testcase-manager.conf a /etc/nginx/snippets/; añade include snippets/testcase-manager.conf; en tu bloque server, verifica con sudo nginx -t y recarga Nginx.",
+        "Copias de seguridad: Configuración en /etc/testcase-manager/config.env y datos en /var/lib/testcase-manager/. Respalda testcases.db con regularidad (o usa mysqldump con MySQL/MariaDB)."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Actualizaciones y desinstalación",
+        "text": "El archivo config.env existente se conserva en las actualizaciones. Incluso con apt purge, /var/lib/testcase-manager/testcases.db se mantiene por seguridad."
+      }
+    }
+  ]
+}

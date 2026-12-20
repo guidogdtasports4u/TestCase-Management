@@ -1,0 +1,231 @@
+{
+  "title": "Testcase Manager – Manual",
+  "subtitle": "Usage, Four-Eyes Workflow, Tester Management & Test Round Archiving",
+  "version_note": "Updated: December 2026 | Press Ctrl + Shift + R after updates.",
+  "search_placeholder": "Search manual...",
+  "open_standalone": "Print View",
+  "print_btn": "Print",
+  "back_btn": "Back to Manager",
+  "no_results": "No matching sections found.",
+  "toc_title": "Contents",
+  "sections": [
+    {
+      "id": "overview",
+      "icon": "bi-compass",
+      "title": "1. Overview & Core Concept",
+      "paragraphs": [
+        "The Testcase Manager separates the permanent Master Catalog (all base testcases per app) from individual test cycles. Starting a new round never deletes historical data."
+      ],
+      "bullets": [
+        "Top bar: Select App (+ creates a new app; allowed: A-Z, 0-9, _, -), active Cycle, active Tester code, and Language (DE, EN, ES, FR, IT, PL).",
+        "Cycles / Rounds: Close, reopen, archive individual cycles, or archive the entire round to reset to zero.",
+        "New Cycle: Create a new test run from the Master Catalog (optionally with a default planned tester).",
+        "Testcase +: Add a new master testcase (empty ID auto-increments as #0001 etc.).",
+        "CSV Export (download icon) and Help (?): Export the current cycle to CSV or open this manual.",
+        "Clean start without apps: A fresh installation starts empty showing 'No app'. Create the first app via '+' next to the App dropdown or directly via 'Testcase +'."
+      ]
+    },
+    {
+      "id": "statuses",
+      "icon": "bi-tags",
+      "title": "2. Status Badges & Severity Order",
+      "paragraphs": [
+        "In the Master Catalog, the 'Test Status' column displays the most critical active result across all non-archived cycles along with per-tester chips (e.g. T1: OK, T2: OPEN)."
+      ],
+      "table": {
+        "headers": [
+          "Status",
+          "Meaning",
+          "Rank"
+        ],
+        "rows": [
+          [
+            "NOK",
+            "Failed – defect found (highest severity).",
+            "1"
+          ],
+          [
+            "FIX-RETEST",
+            "Fixed – ready for retest (shown as FIX-Retest).",
+            "2"
+          ],
+          [
+            "FR",
+            "Feature Request.",
+            "3"
+          ],
+          [
+            "TBD",
+            "To Be Discussed – requires clarification.",
+            "4"
+          ],
+          [
+            "CBT",
+            "Cannot Be Tested right now.",
+            "5"
+          ],
+          [
+            "OK",
+            "Passed successfully.",
+            "6"
+          ],
+          [
+            "OPEN",
+            "Open / assigned, not yet finished.",
+            "7"
+          ],
+          [
+            "UNTESTED",
+            "Not part of any active cycle.",
+            "8"
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "info",
+        "title": "Aggregation rule",
+        "text": "Per tester within the active round, only the latest entry counts (highest cycle ID, then latest update timestamp). A newer OK in Test-02 replaces an older NOK from Test-01. If 'Performed by' is empty, 'Planned' is used. Unassigned OPEN rows do not override named tester results."
+      }
+    },
+    {
+      "id": "cycle-view",
+      "icon": "bi-play-circle",
+      "title": "3. Cycle View (Execute & Evaluate)",
+      "paragraphs": [
+        "The Cycle View lists all testcases assigned to the currently selected cycle."
+      ],
+      "bullets": [
+        "Status filter pills with live counts filter by All, Open, OK, NOK, CBT, FR, TBD, or FIX-Retest.",
+        "Module dropdown, Tester dropdown (including Unassigned), and free-text search can be combined. Clicking a module or tester badge in a row toggles that filter.",
+        "Edit (pencil icon): Opens the evaluation modal for Result, Planned, Performed by, Related Testcases, Follow Up, and Comment Development. Hidden on archived read-only cycles.",
+        "Test Results (clipboard/chart icon): Shows current status per tester, all active cycle entries, and collapsible archived rounds.",
+        "History (clock icon) and Master Data (gear icon): View full audit log or edit the master testcase.",
+        "Tester and cycle sync: Switching the header tester automatically loads that tester's latest open cycle (otherwise 'No test cycle assigned (code)' is shown). When switching cycles, the table tester filter is reset only if that tester is missing from the new cycle."
+      ]
+    },
+    {
+      "id": "master-view",
+      "icon": "bi-database-gear",
+      "title": "4. Master Catalog & Pool Filters",
+      "paragraphs": [
+        "The Master Catalog holds all testcases for an app and shows testing coverage in the 'Test Status' column."
+      ],
+      "bullets": [
+        "Activity filter: All, Active, or Inactive.",
+        "Test Status filter: Filter directly by the most critical badge (e.g. Untested, NOK, OK, FIX-Retest).",
+        "By tester + with result: Filter cases where a specific tester's latest status matches (e.g. T1 with OK).",
+        "Not yet assigned to: Excludes cases where the chosen tester already appears as Planned or Performed by in any active cycle.",
+        "Bulk action bar: Select checkboxes (or 'All visible'), optionally choose 'Assign to', then click 'Add to current cycle' or 'New cycle from selection'.",
+        "Clicking the 'Test Status' cell opens the 'Test Results' modal."
+      ]
+    },
+    {
+      "id": "four-eyes",
+      "icon": "bi-people",
+      "title": "5. Workflow: Hand-off to a Second Tester (Four-Eyes)",
+      "paragraphs": [
+        "Example: Tester 1 (T1) completed testcases with OK, and Tester 2 (T2) should verify them."
+      ],
+      "steps": [
+        "Switch to 'Master Catalog (Base)'.",
+        "Set the pool filters: By tester = 'T1 – Tester 1', with result = 'OK', Not yet assigned to = 'T2 – Tester 2'.",
+        "Click 'All visible' (or select individual rows).",
+        "Choose 'T2 – Tester 2' in 'Assign to'.",
+        "Click 'New cycle from selection' (e.g. 'Test-03-T2') or 'Add to current cycle' if an open cycle already exists."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Retest tip",
+        "text": "The 'New Cycle' modal includes a shortcut button to select only NOK / CBT / FR / TBD / FIX-Retest / Open cases from the current cycle."
+      }
+    },
+    {
+      "id": "testers",
+      "icon": "bi-person-badge",
+      "title": "6. Tester Management",
+      "paragraphs": [
+        "Click the people icon next to the header tester dropdown to manage testers."
+      ],
+      "bullets": [
+        "A fresh installation starts without testers — simply create your own codes and display names here.",
+        "Create: Short code (1-20 chars: A-Z, 0-9, _ or -) plus display name.",
+        "Rename & deactivate: Inactive testers stay visible on historical rows but are hidden for new assignments.",
+        "Your selected header tester is stored locally in the browser and pre-filled when evaluating tests.",
+        "Automatic cycle selection: On startup and when switching the header tester, the view jumps to that tester's latest open cycle; if none is open, the cycle selection stays empty ('No test cycle assigned')."
+      ]
+    },
+    {
+      "id": "cycles-archive",
+      "icon": "bi-archive",
+      "title": "7. Closing Cycles vs. Archiving Rounds (Reset to Zero)",
+      "paragraphs": [
+        "Use 'Cycles / Rounds' to distinguish two distinct states:"
+      ],
+      "table": {
+        "headers": [
+          "Action",
+          "Effect",
+          "When to use"
+        ],
+        "rows": [
+          [
+            "Close",
+            "Prevents adding more cases while keeping results visible in the Master Catalog pool.",
+            "When tester 1 is done and you still want to filter their OK pool for tester 2."
+          ],
+          [
+            "Archive (single)",
+            "Moves one cycle into read-only archive under a round label. Nothing is deleted.",
+            "To hide a single completed cycle from the active list."
+          ],
+          [
+            "Archive round",
+            "Archives all active cycles for the app at once. Master Catalog resets to Untested.",
+            "After full sign-off before a major application rework."
+          ],
+          [
+            "Restore",
+            "Brings an archived cycle back into the active round.",
+            "If a cycle was archived by mistake."
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "warning",
+        "title": "Unique cycle names",
+        "text": "Cycle names must remain unique per app (including archived ones). Use names like 'R2-Test-01' for subsequent rounds."
+      }
+    },
+    {
+      "id": "export-i18n",
+      "icon": "bi-download",
+      "title": "8. CSV Export, History & Languages",
+      "bullets": [
+        "CSV Export (download icon): Exports semicolon-separated UTF-8 CSV (with BOM) in the selected language. Columns: Testcase, Module, Description, Input Values, Actions, Outcome, Related Cases, Tester planned, Tested by, Result, Follow Up, Comment Development.",
+        "History: Logs status and assignment changes permanently with timestamp, cycle name, transition (old → new), tester, and Follow Up / Comment Dev.",
+        "Languages: The header selector switches UI, manual, and available testcase translations between DE, EN, ES, FR, IT, and PL.",
+        "Dialogs: Notices and confirmations use app-native modals and inline alerts. Only printing in the standalone print view opens the system print dialog."
+      ]
+    },
+    {
+      "id": "install-config",
+      "icon": "bi-hdd-stack",
+      "title": "9. Installation, Configuration & Backups",
+      "paragraphs": [
+        "The Debian package (.deb) installs Testcase Manager standalone on Ubuntu and Linux Mint systems (service testcase-manager.service, default URL: http://127.0.0.1:8020/)."
+      ],
+      "bullets": [
+        "Database (SQLite default): Runs out of the box without a separate database server using /var/lib/testcase-manager/testcases.db. For MySQL or MariaDB, set TC_DB_MODE=mysql during install or switch later.",
+        "Python runtime (auto / system / venv): Automatically checks system packages (SQLAlchemy >= 2, Pydantic >= 2). If anything is missing or outdated, setup creates an isolated /var/lib/testcase-manager/venv.",
+        "Reconfigure: sudo testcase-manager-configure opens an interactive prompt. Direct flags: --db sqlite|mysql, --python-mode auto|system|venv, --host, --port, --enable-nginx, --check, or --recheck.",
+        "Optional Nginx snippet: --enable-nginx copies testcase-manager.conf to /etc/nginx/snippets/; add include snippets/testcase-manager.conf; to your server block, verify with sudo nginx -t, and reload Nginx.",
+        "Backups: Config is stored in /etc/testcase-manager/config.env and data in /var/lib/testcase-manager/. Back up testcases.db regularly (or use mysqldump for MySQL/MariaDB)."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Updates & Removal",
+        "text": "Existing config.env files are preserved during package upgrades. Even on apt purge, /var/lib/testcase-manager/testcases.db is kept for safety."
+      }
+    }
+  ]
+}

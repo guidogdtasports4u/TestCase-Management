@@ -1,0 +1,231 @@
+{
+  "title": "Testcase Manager – Handbuch",
+  "subtitle": "Bedienung, Vier-Augen-Prinzip, Tester-Verwaltung & Testrunden-Archiv",
+  "version_note": "Stand: Dezember 2026 | Nach Updates einmal Strg + Shift + R drücken.",
+  "search_placeholder": "Im Handbuch suchen...",
+  "open_standalone": "Druckansicht",
+  "print_btn": "Drucken",
+  "back_btn": "Zurück zum Manager",
+  "no_results": "Keine passenden Abschnitte gefunden.",
+  "toc_title": "Inhalt",
+  "sections": [
+    {
+      "id": "overview",
+      "icon": "bi-compass",
+      "title": "1. Überblick & Grundprinzip",
+      "paragraphs": [
+        "Der Testcase Manager trennt konsequent zwischen dem dauerhaften Master-Katalog (Basis aller Testfälle je App) und einzelnen Testzyklen (konkrete Durchläufe). Nichts wird bei einer neuen Testrunde gelöscht."
+      ],
+      "bullets": [
+        "Kopfzeile: Auswahl von App (+ legt neue App an, erlaubt: A-Z, 0-9, _, -), aktivem Zyklus, aktivem Tester-Kürzel und Sprache (DE, EN, ES, FR, IT, PL).",
+        "Zyklen / Runden: Öffnet die Verwaltung zum Schließen, Wiederöffnen, einzelnen Archivieren oder zum Abschließen einer kompletten Testrunde.",
+        "Neuer Zyklus: Legt einen neuen Testdurchlauf aus dem Master-Katalog an (optional direkt mit geplantem Tester).",
+        "Testfall +: Erstellt einen neuen Master-Testfall (leere Testcase-ID wird automatisch als #0001 usw. hochgezählt).",
+        "CSV-Export (Download-Icon) und Hilfe (?): Exportiert den aktuellen Zyklus als CSV bzw. öffnet dieses Handbuch.",
+        "Erststart ohne Apps: Eine Neuinstallation beginnt leer mit 'Keine App'. Lege die erste App über '+' neben dem App-Dropdown oder direkt über 'Testfall +' an."
+      ]
+    },
+    {
+      "id": "statuses",
+      "icon": "bi-tags",
+      "title": "2. Status-Badges & Kritikalitäts-Rangfolge",
+      "paragraphs": [
+        "Im Master-Katalog zeigt die Spalte 'Teststand' automatisch das kritischste aktuelle Ergebnis über alle aktiven (nicht archivierten) Zyklen sowie kompakte Chips je Tester (z. B. T1: OK, T2: OPEN)."
+      ],
+      "table": {
+        "headers": [
+          "Status",
+          "Bedeutung",
+          "Rang"
+        ],
+        "rows": [
+          [
+            "NOK",
+            "Fehlerhaft – Mangel gefunden (kritischster Status).",
+            "1"
+          ],
+          [
+            "FIX-RETEST",
+            "Behoben – bereit für den Nachtest (Anzeige: FIX-Retest).",
+            "2"
+          ],
+          [
+            "FR",
+            "Feature Request – Erweiterungswunsch.",
+            "3"
+          ],
+          [
+            "TBD",
+            "To Be Discussed – fachlicher oder technischer Klärungsbedarf.",
+            "4"
+          ],
+          [
+            "CBT",
+            "Cannot Be Tested – derzeit nicht prüfbar.",
+            "5"
+          ],
+          [
+            "OK",
+            "Erfolgreich bestanden.",
+            "6"
+          ],
+          [
+            "OPEN",
+            "Offen / zugewiesen, noch nicht abschließend bewertet.",
+            "7"
+          ],
+          [
+            "UNTESTED",
+            "In keinem aktiven Zyklus enthalten.",
+            "8"
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "info",
+        "title": "Aggregationsregel",
+        "text": "Pro Tester zählt innerhalb der aktiven Runde nur das jüngste Ergebnis (höchste Zyklus-ID, dann letztes Änderungsdatum). Ein altes NOK aus Test-01 wird daher von einem neueren OK in Test-02 sauber abgelöst. Fehlt 'Getestet von', greift 'Geplant'. Unzugewiesene OPEN-Einträge überlagern keine echten Testergebnisse."
+      }
+    },
+    {
+      "id": "cycle-view",
+      "icon": "bi-play-circle",
+      "title": "3. Zyklus-Ansicht (Testen & Bewerten)",
+      "paragraphs": [
+        "Die Zyklus-Ansicht zeigt alle Testfälle des oben gewählten Zyklus."
+      ],
+      "bullets": [
+        "Status-Pills mit Live-Zählern filtern direkt nach Alle, Offen, OK, NOK, CBT, FR, TBD oder FIX-Retest.",
+        "Modul-Dropdown, Tester-Dropdown (inkl. 'Ohne Zuweisung') und Volltextsuche lassen sich kombinieren. Ein Klick auf ein Modul- oder Tester-Badge in der Tabelle setzt bzw. löst den Filter direkt.",
+        "Bearbeiten (Stift-Icon): Öffnet das Bewertungsmodal für Ergebnis, Geplant, Durchgeführt von, Verknüpfte Testfälle, Follow Up (Tester-Befund) und Comment Development (Fix-Status). Bei archivierten Zyklen ist dieser Button ausgeblendet.",
+        "Test Resultate (Tabellen-Icon): Zeigt den aktuellen Stand je Tester, alle Einträge in aktiven Zyklen sowie aufklappbare archivierte Runden.",
+        "Historie (Uhr-Icon) und Stammdaten (Zahnrad-Icon): Zeigen das vollständige Änderungsprotokoll bzw. öffnen die Master-Bearbeitung.",
+        "Tester- und Zyklus-Synchronisation: Ein Testerwechsel in der Kopfzeile lädt automatisch den jüngsten offenen Zyklus dieses Testers (sonst erscheint 'Kein Testzyklus zugewiesen (Kürzel)'). Beim Zykluswechsel wird der Tabellen-Testerfilter nur zurückgesetzt, falls dieser Tester im neuen Zyklus fehlt."
+      ]
+    },
+    {
+      "id": "master-view",
+      "icon": "bi-database-gear",
+      "title": "4. Master-Katalog & Pool-Filter",
+      "paragraphs": [
+        "Der Master-Katalog ist der zentrale Pool aller Testfälle einer App. Über die Spalte 'Teststand' lässt sich direkt erkennen, welche Fälle bereits von wem geprüft wurden."
+      ],
+      "bullets": [
+        "Aktivitäts-Filter: Alle, Aktiv oder Inaktiv.",
+        "Teststand-Filter: Zeigt gezielt Fälle nach ihrem kritischsten Badge (z. B. Ungetestet, NOK, OK, FIX-Retest).",
+        "Bei Tester + mit Ergebnis: Filtert auf Fälle, deren aktuelles Ergebnis bei genau diesem Tester dem gewählten Status entspricht (z. B. T1 mit OK).",
+        "Noch nicht bei: Blendet alle Fälle aus, bei denen der gewählte Tester bereits als 'Geplant' oder 'Getestet von' in einem aktiven Zyklus vorkommt.",
+        "Massenaktions-Leiste: Checkboxen (oder 'Alle sichtbaren'), optional 'Geplant für', dann 'Dem aktuellen Zyklus hinzufügen' oder 'Neuer Zyklus aus Auswahl'.",
+        "Ein Klick auf die Zelle 'Teststand' öffnet direkt das Modal 'Test Resultate'."
+      ]
+    },
+    {
+      "id": "four-eyes",
+      "icon": "bi-people",
+      "title": "5. Praxis-Workflow: Übergabe an Zweittester (Vier-Augen-Prinzip)",
+      "paragraphs": [
+        "Beispiel: Tester 1 (T1) hat Testfälle mit OK abgeschlossen, die Tester 2 (T2) im Vier-Augen-Prinzip gegenprüfen soll."
+      ],
+      "steps": [
+        "In die Ansicht 'Master-Katalog (Basis)' wechseln.",
+        "In der Pool-Filterleiste einstellen: Bei Tester = 'T1 – Tester 1', mit Ergebnis = 'OK', Noch nicht bei = 'T2 – Tester 2'.",
+        "Auf 'Alle sichtbaren' klicken (oder gezielt einzelne Testfälle anhaken).",
+        "In der unteren Leiste bei 'Geplant für' den Eintrag 'T2 – Tester 2' auswählen.",
+        "Auf 'Neuer Zyklus aus Auswahl' klicken (z. B. Name 'Test-03-T2') – oder 'Dem aktuellen Zyklus hinzufügen', sofern ein offener Zyklus für T2 aktiv ist."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Tipp für Nachtests",
+        "text": "Im Dialog 'Neuer Zyklus' gibt es zusätzlich den Button 'Nur NOK / CBT / FR / TBD / FIX-Retest / Offen aus aktuellem Zyklus', um offene Punkte direkt in einen neuen Nachtest-Zyklus zu übernehmen."
+      }
+    },
+    {
+      "id": "testers",
+      "icon": "bi-person-badge",
+      "title": "6. Tester-Verwaltung",
+      "paragraphs": [
+        "Über das Personen-Icon neben dem Tester-Dropdown in der Kopfzeile werden alle Tester zentral gepflegt."
+      ],
+      "bullets": [
+        "Eine Neuinstallation startet ohne Tester – lege hier einfach eure eigenen Kürzel und Namen an.",
+        "Neu anlegen: Kürzel (1-20 Zeichen: A-Z, 0-9, _ oder -) sowie Anzeigename.",
+        "Umbenennen & Deaktivieren: Namen können direkt geändert werden. Inaktive Tester bleiben bei bestehenden Datensätzen sichtbar, werden bei neuen Zuweisungen aber nicht mehr vorgeschlagen.",
+        "Die Auswahl im Tester-Dropdown der Kopfzeile wird lokal im Browser gespeichert und beim Bewerten als Vorbelegung genutzt.",
+        "Automatische Zyklusauswahl: Beim Start und beim Wechsel des Testers in der Kopfzeile springt die Ansicht direkt auf dessen jüngsten offenen Zyklus; ohne offenen Zyklus bleibt die Auswahl leer ('Kein Testzyklus zugewiesen')."
+      ]
+    },
+    {
+      "id": "cycles-archive",
+      "icon": "bi-archive",
+      "title": "7. Zyklen schließen vs. Testrunde archivieren (Reset auf Null)",
+      "paragraphs": [
+        "Über 'Zyklen / Runden' wird sauber zwischen zwei Zuständen unterschieden:"
+      ],
+      "table": {
+        "headers": [
+          "Aktion",
+          "Auswirkung",
+          "Wann nutzen?"
+        ],
+        "rows": [
+          [
+            "Schließen",
+            "Zyklus kann nicht mehr erweitert werden. Ergebnisse bleiben im Master-Katalog sichtbar.",
+            "Wenn z. B. Tester 1 fertig ist, der OK-Pool aber für Tester 2 weiter filterbar bleiben soll."
+          ],
+          [
+            "Archivieren (einzeln)",
+            "Zyklus wird unter einer Rundenbezeichnung archiviert und schreibgeschützt. Nichts wird gelöscht.",
+            "Wenn ein einzelner Alt-Zyklus aus der aktiven Übersicht verschwinden soll."
+          ],
+          [
+            "Runde archivieren",
+            "Archiviert alle aktiven Zyklen der aktuellen App auf einmal. Der Master-Katalog startet wieder bei 'Ungetestet'.",
+            "Nach vollständiger Abnahme vor einer größeren Programm-Überarbeitung."
+          ],
+          [
+            "Wiederherstellen",
+            "Holt einen archivierten Zyklus samt Ergebnissen wieder in die aktive Runde zurück.",
+            "Falls ein Zyklus versehentlich archiviert wurde."
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "warning",
+        "title": "Eindeutige Zyklennamen",
+        "text": "Zyklennamen müssen pro App eindeutig bleiben (auch gegenüber archivierten Zyklen). Für eine neue Runde daher z. B. 'R2-Test-01' verwenden."
+      }
+    },
+    {
+      "id": "export-i18n",
+      "icon": "bi-download",
+      "title": "8. CSV-Export, Historie & Mehrsprachigkeit",
+      "bullets": [
+        "CSV-Export (Download-Icon): Exportiert den aktuellen Zyklus als Semikolon-getrennte UTF-8-CSV (mit BOM) in der aktuell gewählten Sprache. Spalten: Testcase, Module, Description, Input Values, Actions, Outcome, Related Cases, Tester planned, Tested by, Result, Follow Up, Comment Development.",
+        "Historie: Protokolliert Status- und Zuweisungsänderungen dauerhaft mit Zeitstempel, Zyklusname, Statuswechsel (alt → neu), Tester sowie Follow Up / Comment Dev.",
+        "Mehrsprachigkeit: Über das Sprach-Dropdown (DE, EN, ES, FR, IT, PL) werden Oberfläche, Handbuch und vorhandene Testfall-Übersetzungen umgeschaltet.",
+        "Dialoge: Hinweise und Bestätigungen laufen ausschließlich als anwendungseigene Modals bzw. Inline-Meldungen. Lediglich die Druckfunktion in der separaten Druckansicht öffnet den System-Druckdialog."
+      ]
+    },
+    {
+      "id": "install-config",
+      "icon": "bi-hdd-stack",
+      "title": "9. Installation, Konfiguration & Datensicherung",
+      "paragraphs": [
+        "Das Debian-Paket (.deb) richtet den Testcase Manager eigenständig auf Ubuntu- und Linux-Mint-Systemen ein (Dienst testcase-manager.service, Standard-URL: http://127.0.0.1:8020/)."
+      ],
+      "bullets": [
+        "Datenbank (Standard SQLite): Nach der Installation startet die App ohne separaten Datenbankserver mit /var/lib/testcase-manager/testcases.db. Für MySQL oder MariaDB beim Installieren TC_DB_MODE=mysql setzen oder später umschalten.",
+        "Python-Laufzeit (auto / system / venv): Prüft automatisch, ob die Systempakete ausreichen (SQLAlchemy >= 2, Pydantic >= 2). Fehlt etwas, legt das Setup automatisch ein isoliertes /var/lib/testcase-manager/venv an.",
+        "Umkonfigurieren: sudo testcase-manager-configure startet ein interaktives Menü. Direkt per Option: --db sqlite|mysql, --python-mode auto|system|venv, --host, --port, --enable-nginx, --check oder --recheck.",
+        "Optionales Nginx-Snippet: Mit --enable-nginx wird testcase-manager.conf nach /etc/nginx/snippets/ kopiert; danach im gewünschten server-Block einbinden (include snippets/testcase-manager.conf;), mit sudo nginx -t prüfen und Nginx neu laden.",
+        "Datensicherung: Konfiguration unter /etc/testcase-manager/config.env, Daten unter /var/lib/testcase-manager/. SQLite-Datei regelmäßig sichern (bzw. mysqldump bei MySQL/MariaDB)."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Updates & Deinstallation",
+        "text": "Bestehende config.env-Dateien bleiben bei Paket-Updates erhalten. Selbst bei apt purge wird /var/lib/testcase-manager/testcases.db zum Schutz nicht gelöscht."
+      }
+    }
+  ]
+}

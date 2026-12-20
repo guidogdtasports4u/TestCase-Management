@@ -1,0 +1,214 @@
+{
+  "title": "Testcase Manager – Podręcznik",
+  "subtitle": "Obsługa, zasada czterech oczu, zarządzanie testerami i archiwizacja rund",
+  "version_note": "Aktualizacja: grudzień 2026 | Po aktualizacjach naciśnij Ctrl + Shift + R.",
+  "search_placeholder": "Szukaj w podręczniku...",
+  "open_standalone": "Widok wydruku",
+  "print_btn": "Drukuj",
+  "back_btn": "Powrót do menedżera",
+  "no_results": "Nie znaleziono pasujących sekcji.",
+  "toc_title": "Spis treści",
+  "sections": [
+    {
+      "id": "overview",
+      "icon": "bi-compass",
+      "title": "1. Przegląd i główna zasada",
+      "paragraphs": [
+        "Menedżer oddziela stały Katalog główny (bazę wszystkich testów aplikacji) od pojedynczych cykli testowych. Rozpoczęcie nowej rundy nigdy nie usuwa historii."
+      ],
+      "bullets": [
+        "Górny pasek: wybór App (+ tworzy nową; dozwolone: A-Z, 0-9, _, -), aktywnego Cyklu, Testera i Języka (DE, EN, ES, FR, IT, PL).",
+        "Cykle / Rundy: zamykanie, ponowne otwieranie, archiwizacja pojedynczych cykli lub całej rundy (reset do zera).",
+        "Nowy cykl: utworzenie przebiegu z Katalogu głównego (opcjonalnie z domyślnym testerem).",
+        "Testcase +: dodanie nowego przypadku testowego (puste ID tworzy się automatycznie jako #0001 itd.).",
+        "Eksport CSV i Pomoc (?): eksportuje aktywny cykl lub otwiera ten podręcznik.",
+        "Pusty start bez aplikacji: Nowa instalacja uruchamia się z komunikatem 'Brak aplikacji'. Utwórz pierwszą aplikację przyciskiem '+' obok listy App lub bezpośrednio przez 'Testcase +'."
+      ]
+    },
+    {
+      "id": "statuses",
+      "icon": "bi-tags",
+      "title": "2. Statusy i kolejność krytyczności",
+      "paragraphs": [
+        "W Katalogu głównym kolumna 'Stan testu' pokazuje najbardziej krytyczny wynik z aktywnych (niezarchiwizowanych) cykli oraz etykiety poszczególnych testerów."
+      ],
+      "table": {
+        "headers": [
+          "Status",
+          "Znaczenie",
+          "Priorytet"
+        ],
+        "rows": [
+          [
+            "NOK",
+            "Błąd – znaleziono usterkę (najwyższa krytyczność).",
+            "1"
+          ],
+          [
+            "FIX-RETEST",
+            "Poprawiono – gotowe do retestu (FIX-Retest).",
+            "2"
+          ],
+          [
+            "FR",
+            "Prośba o nową funkcję (Feature Request).",
+            "3"
+          ],
+          [
+            "TBD",
+            "Do omówienia / wyjaśnienia.",
+            "4"
+          ],
+          [
+            "CBT",
+            "Nie można obecnie przetestować.",
+            "5"
+          ],
+          [
+            "OK",
+            "Zakończone pozytywnie.",
+            "6"
+          ],
+          [
+            "OPEN",
+            "Otwarte / przypisane, jeszcze nieocenione.",
+            "7"
+          ],
+          [
+            "UNTESTED",
+            "Brak w aktywnych cyklach.",
+            "8"
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "info",
+        "title": "Zasada agregacji",
+        "text": "Dla każdego testera w aktywnej rundzie liczy się wyłącznie najnowszy wynik. Nowsze OK w Test-02 zastępuje starsze NOK z Test-01. Gdy brak 'Wykonane przez', brane jest 'Planowany'. Nieprzypisane wiersze OPEN nie nadpisują wyników testerów."
+      }
+    },
+    {
+      "id": "cycle-view",
+      "icon": "bi-play-circle",
+      "title": "3. Widok cyklu (testowanie i ocena)",
+      "bullets": [
+        "Filtry statusów z licznikami: Wszystkie, Otwarte, OK, NOK, CBT, FR, TBD, FIX-Retest.",
+        "Łączone filtry modułu, testera (także Nieprzypisane) i wyszukiwania. Kliknięcie w etykietę modułu lub testera przełącza filtr.",
+        "Edycja (ołówek): wynik, planowany, wykonany przez, powiązane testy, Follow Up i Comment Dev. Ukryta dla zarchiwizowanych cykli.",
+        "Wyniki testów (ikona danych): stan wg testera, wszystkie aktywne wpisy oraz rozwijane rundy archiwalne.",
+        "Historia (zegar) i Dane bazowe (koło zębate).",
+        "Synchronizacja testera i cyklu: Zmiana testera w nagłówku automatycznie ładuje jego najnowszy otwarty cykl (w przeciwnym razie widać 'Nie przypisano cyklu testowego (skrót)'). Przy zmianie cyklu filtr testera w tabeli jest resetowany tylko wtedy, gdy tego testera nie ma w nowym cyklu."
+      ]
+    },
+    {
+      "id": "master-view",
+      "icon": "bi-database-gear",
+      "title": "4. Katalog główny i filtry puli",
+      "bullets": [
+        "Filtr aktywności: Wszystkie, Aktywne, Nieaktywne.",
+        "Stan testu: filtrowanie wg najbardziej krytycznego statusu.",
+        "Wg testera + z wynikiem: przypadki, dla których najnowszy status wybranego testera pasuje (np. T1 z OK).",
+        "Jeszcze nie u: wyklucza testy już przypisane do danego testera w aktywnym cyklu.",
+        "Pasek operacji zbiorczych: pola wyboru ('Wszystkie widoczne'), opcjonalne 'Przypisz do', 'Dodaj do bieżącego cyklu' lub 'Nowy cykl z zaznaczenia'."
+      ]
+    },
+    {
+      "id": "four-eyes",
+      "icon": "bi-people",
+      "title": "5. Przekazanie do drugiego testera (cztery oczy)",
+      "steps": [
+        "Przejdź do 'Katalog główny (Baza)'.",
+        "Ustaw filtry: Wg testera = 'T1 – Tester 1', z wynikiem = 'OK', Jeszcze nie u = 'T2 – Tester 2'.",
+        "Kliknij 'Wszystkie widoczne' (lub zaznacz wybrane wiersze).",
+        "Wybierz 'T2 – Tester 2' w polu 'Przypisz do'.",
+        "Kliknij 'Nowy cykl z zaznaczenia' (np. 'Test-03-T2') albo 'Dodaj do bieżącego cyklu'."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Wskazówka do retestów",
+        "text": "Okno 'Nowy cykl' ma przycisk szybkiego wyboru tylko NOK / CBT / FR / TBD / FIX-Retest / Otwarte z bieżącego cyklu."
+      }
+    },
+    {
+      "id": "testers",
+      "icon": "bi-person-badge",
+      "title": "6. Zarządzanie testerami",
+      "bullets": [
+        "Ikona osób obok listy testerów w nagłówku.",
+        "Nowa instalacja startuje bez testerów – po prostu utwórz tutaj własne skróty i nazwy.",
+        "Dodawanie (skrót 1-20 znaków A-Z, 0-9, _ lub - i nazwa), zmiana nazwy oraz dezaktywacja (pozostaje widoczna w historii).",
+        "Automatyczny wybór cyklu: Przy uruchomieniu i po zmianie testera w nagłówku widok wybiera jego najnowszy otwarty cykl; bez otwartego cyklu wybór pozostaje pusty ('Nie przypisano cyklu testowego')."
+      ]
+    },
+    {
+      "id": "cycles-archive",
+      "icon": "bi-archive",
+      "title": "7. Zamykanie cykli a archiwizacja rund",
+      "table": {
+        "headers": [
+          "Akcja",
+          "Skutek",
+          "Kiedy użyć"
+        ],
+        "rows": [
+          [
+            "Zamknij",
+            "Blokuje dodawanie nowych testów, ale wyniki są dalej widoczne w Katalogu głównym.",
+            "Gdy pierwszy tester skończy przed przekazaniem puli drugiemu."
+          ],
+          [
+            "Archiwizuj (pojedynczy)",
+            "Przenosi cykl do archiwum tylko do odczytu. Nic nie jest usuwane.",
+            "Gdy stary cykl ma zniknąć z listy aktywnej."
+          ],
+          [
+            "Archiwizuj rundę",
+            "Archiwizuje wszystkie aktywne cykle aplikacji i resetuje Katalog główny do Nietestowane.",
+            "Po pełnym odbiorze przed większą przebudową programu."
+          ],
+          [
+            "Przywróć",
+            "Przywraca zarchiwizowany cykl do aktywnej rundy.",
+            "W razie omyłkowej archiwizacji."
+          ]
+        ]
+      },
+      "callout": {
+        "variant": "warning",
+        "title": "Unikalne nazwy cykli",
+        "text": "Nazwy cykli muszą być unikalne dla aplikacji (również względem archiwum). Dla nowej rundy użyj np. 'R2-Test-01'."
+      }
+    },
+    {
+      "id": "export-i18n",
+      "icon": "bi-download",
+      "title": "8. Eksport CSV, historia i języki",
+      "bullets": [
+        "CSV: plik UTF-8 z BOM rozdzielany średnikiem w wybranym języku.",
+        "Historia: trwale zapisuje każdą zmianę statusu i przypisania.",
+        "Języki: DE, EN, ES, FR, IT, PL w górnym pasku.",
+        "Okna: wyłącznie wbudowane modale aplikacji (jedynie drukowanie otwiera okno systemowe)."
+      ]
+    },
+    {
+      "id": "install-config",
+      "icon": "bi-hdd-stack",
+      "title": "9. Instalacja, konfiguracja i kopie zapasowe",
+      "paragraphs": [
+        "Pakiet Debian (.deb) instaluje Testcase Manager samodzielnie na systemach Ubuntu i Linux Mint (usługa testcase-manager.service, domyślny URL: http://127.0.0.1:8020/)."
+      ],
+      "bullets": [
+        "Baza danych (domyślnie SQLite): Działa bez osobnego serwera BD w pliku /var/lib/testcase-manager/testcases.db. Dla MySQL lub MariaDB ustaw TC_DB_MODE=mysql przy instalacji albo przełącz później.",
+        "Środowisko Python (auto / system / venv): Automatycznie sprawdza pakiety systemowe (SQLAlchemy >= 2, Pydantic >= 2). W razie braków tworzy izolowane /var/lib/testcase-manager/venv.",
+        "Rekonfiguracja: sudo testcase-manager-configure uruchamia menu interaktywne. Opcje: --db sqlite|mysql, --python-mode auto|system|venv, --host, --port, --enable-nginx, --check lub --recheck.",
+        "Opcjonalny plik Nginx: --enable-nginx kopiuje testcase-manager.conf do /etc/nginx/snippets/; dodaj include snippets/testcase-manager.conf; w bloku server, sprawdź przez sudo nginx -t i przeładuj Nginx.",
+        "Kopie zapasowe: Konfiguracja w /etc/testcase-manager/config.env, dane w /var/lib/testcase-manager/. Regularnie kopiuj testcases.db (lub użyj mysqldump dla MySQL/MariaDB)."
+      ],
+      "callout": {
+        "variant": "info",
+        "title": "Aktualizacje i usuwanie",
+        "text": "Istniejący plik config.env jest zachowywany przy aktualizacjach. Nawet po apt purge plik /var/lib/testcase-manager/testcases.db pozostaje nienaruszony dla bezpieczeństwa."
+      }
+    }
+  ]
+}
