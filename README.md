@@ -4,6 +4,8 @@ Lightweight, standalone web-based UAT testcase management tool built with
 FastAPI, SQLAlchemy, Vanilla JavaScript, and locally bundled Bootstrap assets
 for offline operation.
 
+<img width="3344" height="714" alt="TestCase-Management" src="https://github.com/user-attachments/assets/1e72166e-7062-40ae-92f1-c979aed7467a" />
+
 ## Features
 
 - Master testcase catalog separated from execution cycles
